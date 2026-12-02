@@ -1,5 +1,5 @@
 const formularioRegistro = document.getElementById("registroForm");
-
+   // La funcion de este archivo es la parte que registra y guarda de manera local los usuarios
 formularioRegistro.addEventListener("submit", function(event) {
     event.preventDefault();
      // comentario 2
