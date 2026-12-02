@@ -1,3 +1,4 @@
+//Comentario de Raymundo, este archivo da la funcion al login.html siendo que manda los datos guardados en registro.js para verificar que sean correctos y si son te redirije a otra pagina.//
 const formularioLogin = document.getElementById("loginForm");
 
 formularioLogin.addEventListener("submit", function(event) {
