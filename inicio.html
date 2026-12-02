@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--En este codigo sirve para ver el catalogo de los libros que estan dispoibles -->
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,73 +11,73 @@
 <body>
 
     <header>
-        <h1> Águilas Store</h1>
+        <h1>Águilas Store</h1>
         <p>CBTis 272 "Sor Juana Inés de la Cruz"</p>
 
         <nav>
-            <a href="inicio.html">Inicio</a>
-            <a href="#catalogo">Catálogo</a>
-            <a href="#carrito">Mi carrito</a>
-            <button onclick="cerrarSesion()">Cerrar sesión</button>
+            <a href="inicio.html">Home</a>
+            <a href="#catalogo">Catalog</a>
+            <a href="#carrito">My Cart</a>
+            <button onclick="cerrarSesion()">Log Out</button>
         </nav>
     </header>
 
     <main>
 
         <section class="bienvenida-alumno">
-            <h2>¡Bienvenido, <span id="bienvenidaNombre">Alumno</span>!</h2>
-            <p>Semestre: <span id="bienvenidaSemestre"></span></p>
-            <p>Especialidad: <span id="bienvenidaEspecialidad"></span></p>
+            <h2>Welcome, <span id="bienvenidaNombre">Student</span>!</h2>
+            <p>Semester: <span id="bienvenidaSemestre"></span></p>
+            <p>Specialty: <span id="bienvenidaEspecialidad"></span></p>
         </section>
 
         <section id="catalogo">
-            <h2>Nuestro catálogo de libros</h2>
-            <p>Selecciona los libros correspondientes a tus materias.</p>
+            <h2>Our Book Catalog</h2>
+            <p>Select the books for your subjects.</p>
 
             <div class="catalogo">
 
                 <div class="libro">
-                    <h3>Inglés</h3>
-                    <p>Libro de Inglés</p>
-                    <p>Precio: $260</p>
+                    <h3>English</h3>
+                    <p>English Book</p>
+                    <p>Price: $260</p>
                     <button onclick="agregarAlCarrito('Libro de Inglés',260,'Inglés')">
-                        Agregar al carrito
+                        Add to Cart
                     </button>
                 </div>
 
                 <div class="libro">
-                    <h3>Matemáticas</h3>
-                    <p>Libro de Matemáticas</p>
-                    <p>Precio: $240</p>
+                    <h3>Mathematics</h3>
+                    <p>Mathematics Book</p>
+                    <p>Price: $240</p>
                     <button onclick="agregarAlCarrito('Libro de Matemáticas',240,'Matemáticas')">
-                        Agregar al carrito
+                        Add to Cart
                     </button>
                 </div>
 
                 <div class="libro">
-                    <h3>Administración</h3>
-                    <p>Libro de Administración</p>
-                    <p>Precio: $250</p>
+                    <h3>Administration</h3>
+                    <p>Administration Book</p>
+                    <p>Price: $250</p>
                     <button onclick="agregarAlCarrito('Libro de Administración',250,'Administración')">
-                        Agregar al carrito
+                        Add to Cart
                     </button>
                 </div>
 
                 <div class="libro">
-                    <h3>Ciencias</h3>
-                    <p>Libro de Ciencias</p>
-                    <p>Precio: $245</p>
+                    <h3>Science</h3>
+                    <p>Science Book</p>
+                    <p>Price: $245</p>
                     <button onclick="agregarAlCarrito('Libro de Ciencias',245,'Ciencias')">
-                        Agregar al carrito
+                        Add to Cart
                     </button>
                 </div>
 
                 <div class="libro">
-                    <h3>Historia</h3>
-                    <p>Libro de Historia</p>
-                    <p>Precio: $240</p>
+                    <h3>History</h3>
+                    <p>History Book</p>
+                    <p>Price: $240</p>
                     <button onclick="agregarAlCarrito('Libro de Historia',240,'Historia')">
-                        Agregar al carrito
+                        Add to Cart
                     </button>
                 </div>
 
@@ -85,32 +85,32 @@
         </section>
 
         <section id="carrito">
-            <h2> Mi carrito</h2>
+            <h2>My Cart</h2>
 
-            <p>Libros seleccionados: <span id="contadorCarrito">0</span></p>
+            <p>Selected Books: <span id="contadorCarrito">0</span></p>
 
             <div id="listaCarrito">
-                <p>Tu carrito está vacío.</p>
+                <p>Your cart is empty.</p>
             </div>
 
             <h3>Total: $<span id="total">0</span></h3>
 
             <button onclick="finalizarCompra()">
-                Finalizar compra
+                Checkout
             </button>
         </section>
 
         <section id="comprobante" style="display:none;">
-            <h2>Comprobante de compra</h2>
+            <h2>Purchase Receipt</h2>
             <div id="datosComprobante"></div>
-            <button onclick="window.print()">Imprimir comprobante</button>
+            <button onclick="window.print()">Print Receipt</button>
         </section>
 
     </main>
 
     <footer>
         <p>Águilas Store | CBTis 272</p>
-        <p>Proyecto escolar</p>
+        <p>School Project</p>
     </footer>
 
     <script src="inicio.js"></script>
