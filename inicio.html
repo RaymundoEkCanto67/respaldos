@@ -1,118 +1,658 @@
 <!DOCTYPE html>
-<!--En este codigo sirve para ver el catalogo de los libros que estan dispoibles -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Águilas Store | CBTis 272</title>
+
+    <title>Águilas Store | CBTIS 272</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="estilo.css">
+
+    <style>
+:root {
+    --guinda: #800020;
+    --guinda-oscuro: #500015;
+    --negro: #111111;
+    --blanco: #ffffff;
+    --gris: #f3f3f3;
+}
+
+body {
+    background: var(--gris);
+    color: var(--negro);
+    font-family: Arial, sans-serif;
+    min-width: 1100px;
+}
+
+/* NAVBAR */
+.navbar {
+    background: var(--negro) !important;
+    border-bottom: 4px solid var(--guinda);
+    padding: 15px 35px;
+}
+
+.navbar-brand {
+    color: white !important;
+    font-weight: bold;
+    font-size: 25px;
+}
+
+.nav-link {
+    color: white !important;
+    font-weight: 600;
+}
+
+.nav-link:hover {
+    color: #d99aaa !important;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(
+        135deg,
+        var(--guinda),
+        var(--guinda-oscuro)
+    );
+    color: white;
+    padding: 65px 30px;
+    text-align: center;
+    border-radius: 12px;
+    margin-bottom: 35px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    font-weight: bold;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1250px !important;
+}
+
+/* CATALOG */
+#seccionCatalogo .row.g-4 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    margin: 0;
+}
+
+#seccionCatalogo .row.g-4 > div {
+    width: 100%;
+    padding: 0;
+}
+
+/* CARDS */
+.card {
+    height: 100%;
+    min-height: 470px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,.10);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.18);
+}
+
+/* IMAGES */
+.card img {
+    width: 100%;
+    height: 245px;
+    object-fit: contain;
+    padding: 12px;
+    background: white;
+}
+
+/* CONTENT */
+.card-body {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.card-title {
+    font-weight: bold;
+    color: var(--guinda);
+    font-size: 19px;
+}
+
+.card-text {
+    color: #444;
+}
+
+.card-body .btn {
+    margin-top: auto;
+}
+
+/* BUTTONS */
+.btn-primary,
+.btn-success,
+.btn-danger {
+    background: var(--guinda) !important;
+    border-color: var(--guinda) !important;
+    color: white !important;
+}
+
+.btn-primary:hover,
+.btn-success:hover,
+.btn-danger:hover {
+    background: var(--guinda-oscuro) !important;
+    border-color: var(--guinda-oscuro) !important;
+}
+
+/* DETAILS */
+.accordion-button:not(.collapsed) {
+    background: #f1dce2;
+    color: var(--guinda);
+}
+
+.accordion-button:focus {
+    box-shadow: 0 0 0 3px rgba(128,0,32,.2);
+}
+
+/* CART */
+#seccionCarrito,
+#seccionComprobante {
+    max-width: 850px;
+    margin: 35px auto;
+}
+
+#listaCarrito {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+/* TABLES */
+table {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+thead {
+    background: var(--negro);
+    color: white;
+}
+
+/* FOOTER */
+footer {
+    background: var(--negro);
+    color: white;
+    padding: 25px;
+    text-align: center;
+    border-top: 4px solid var(--guinda);
+    margin-top: 50px;
+}
+    </style>
 </head>
 
-<body>
+<body class="pagina-inicio">
 
-    <header>
-        <h1>Águilas Store</h1>
-        <p>CBTis 272 "Sor Juana Inés de la Cruz"</p>
+    <!-- NAVIGATION -->
+    <nav class="navbar navbar-expand-lg navbar-dark shadow">
+        <div class="container-fluid">
 
-        <nav>
-            <a href="inicio.html">Home</a>
-            <a href="#catalogo">Catalog</a>
-            <a href="#carrito">My Cart</a>
-            <button onclick="cerrarSesion()">Log Out</button>
-        </nav>
-    </header>
+            <a class="navbar-brand fw-bold" href="#" onclick="mostrarSeccion('catalogo')">
+                ÁGUILAS STORE <small class="text-light">│ CBTIS 272</small>
+            </a>
 
-    <main>
+            <div class="d-flex align-items-center gap-3">
 
-        <section class="bienvenida-alumno">
-            <h2>Welcome, <span id="bienvenidaNombre">Student</span>!</h2>
-            <p>Semester: <span id="bienvenidaSemestre"></span></p>
-            <p>Specialty: <span id="bienvenidaEspecialidad"></span></p>
-        </section>
+                <button class="btn btn-outline-light position-relative"
+                    onclick="mostrarSeccion('carrito')" title="View Cart">
 
-        <section id="catalogo">
-            <h2>Our Book Catalog</h2>
-            <p>Select the books for your subjects.</p>
+                    Cart
 
-            <div class="catalogo">
+                    <span id="contadorCarrito"
+                        class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        0
+                    </span>
+                </button>
 
-                <div class="libro">
-                    <h3>English</h3>
-                    <p>English Book</p>
-                    <p>Price: $260</p>
-                    <button onclick="agregarAlCarrito('Libro de Inglés',260,'Inglés')">
-                        Add to Cart
-                    </button>
-                </div>
-
-                <div class="libro">
-                    <h3>Mathematics</h3>
-                    <p>Mathematics Book</p>
-                    <p>Price: $240</p>
-                    <button onclick="agregarAlCarrito('Libro de Matemáticas',240,'Matemáticas')">
-                        Add to Cart
-                    </button>
-                </div>
-
-                <div class="libro">
-                    <h3>Administration</h3>
-                    <p>Administration Book</p>
-                    <p>Price: $250</p>
-                    <button onclick="agregarAlCarrito('Libro de Administración',250,'Administración')">
-                        Add to Cart
-                    </button>
-                </div>
-
-                <div class="libro">
-                    <h3>Science</h3>
-                    <p>Science Book</p>
-                    <p>Price: $245</p>
-                    <button onclick="agregarAlCarrito('Libro de Ciencias',245,'Ciencias')">
-                        Add to Cart
-                    </button>
-                </div>
-
-                <div class="libro">
-                    <h3>History</h3>
-                    <p>History Book</p>
-                    <p>Price: $240</p>
-                    <button onclick="agregarAlCarrito('Libro de Historia',240,'Historia')">
-                        Add to Cart
-                    </button>
-                </div>
+                <a href="login.html" class="btn btn-outline-light btn-sm">
+                    Log Out
+                </a>
 
             </div>
+        </div>
+    </nav>
+
+    <!-- CATALOG -->
+    <div id="seccionCatalogo" class="container my-5">
+
+        <!-- COVER -->
+        <section class="hero">
+            <span class="badge bg-light text-dark mb-3">
+                SCHOOL STORE
+            </span>
+
+            <h1>Welcome to Águilas Store</h1>
+
+            <p class="fs-5">
+                Everything you need for your fifth semester.
+            </p>
+
+            <p class="mb-0">
+                CBTIS 272 · School Catalog 2026
+            </p>
         </section>
 
-        <section id="carrito">
-            <h2>My Cart</h2>
+        <!-- CATALOG HEADER -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
 
-            <p>Selected Books: <span id="contadorCarrito">0</span></p>
+            <div>
+                <h2 class="catalogo-titulo">Our Catalog</h2>
 
-            <div id="listaCarrito">
-                <p>Your cart is empty.</p>
+                <p class="text-secondary mb-0">
+                    Find your books and add them to your cart.
+                </p>
             </div>
 
-            <h3>Total: $<span id="total">0</span></h3>
+            <span class="badge p-2" style="background:#800020;">
+                5TH SEMESTER
+            </span>
 
-            <button onclick="finalizarCompra()">
-                Checkout
-            </button>
-        </section>
+        </div>
 
-        <section id="comprobante" style="display:none;">
-            <h2>Purchase Receipt</h2>
-            <div id="datosComprobante"></div>
-            <button onclick="window.print()">Print Receipt</button>
-        </section>
+        <div class="row g-4">
 
-    </main>
+            <!-- BOOK 1 -->
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card libro-card">
 
-    <footer>
-        <p>Águilas Store | CBTis 272</p>
-        <p>School Project</p>
+                    <div class="imagen-contenedor">
+                        <img src="WhatsApp Image 2026-11-20 at 8.01.18 PM.jpeg"
+                            alt="Boarding Pass 5">
+                    </div>
+
+                    <div class="card-body">
+
+                        <span class="materia">English</span>
+
+                        <h5 class="mt-2">Boarding Pass 5</h5>
+
+                        <p class="text-secondary small">
+                            English textbook for fifth semester.
+                        </p>
+
+                        <div class="precio mb-3">$260.00</div>
+
+                        <button class="btn-detalle mb-3"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#detalleIngles5">
+                            View Details +
+                        </button>
+
+                        <div class="collapse mb-3" id="detalleIngles5">
+                            <div class="detalle-libro small">
+                                <strong>Includes:</strong>
+                                Access to a digital platform with audio and interactive exercises.
+                                Editorial Conexión.
+                            </div>
+                        </div>
+
+                        <button class="btn btn-comprar w-100"
+                            onclick="agregarAlCarrito('Boarding Pass 5', 260)">
+                            Add to Cart
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOK 2 -->
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card libro-card">
+
+                    <div class="imagen-contenedor">
+                        <img src="WhatsApp Image 2026-11-20 at 8.01.17 PM.jpeg"
+                            alt="Selected Mathematics Topics 2">
+                    </div>
+
+                    <div class="card-body">
+
+                        <span class="materia">Mathematics</span>
+
+                        <h5 class="mt-2">Selected Mathematics Topics 2</h5>
+
+                        <p class="text-secondary small">
+                            Advanced geometric thinking content.
+                        </p>
+
+                        <div class="precio mb-3">$240.00</div>
+
+                        <button class="btn-detalle mb-3"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#detalleMatematicas2">
+                            View Details +
+                        </button>
+
+                        <div class="collapse mb-3" id="detalleMatematicas2">
+                            <div class="detalle-libro small">
+                                <strong>Includes:</strong>
+                                Advanced geometric thinking.
+                                Editorial Delta.
+                            </div>
+                        </div>
+
+                        <button class="btn btn-comprar w-100"
+                            onclick="agregarAlCarrito('Selected Mathematics Topics 2', 240)">
+                            Add to Cart
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOK 3 -->
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card libro-card">
+
+                    <div class="imagen-contenedor">
+                        <img src="WhatsApp Image 2026-11-20 at 8.01.18 PM (1).jpeg"
+                            alt="Applications of Administration">
+                    </div>
+
+                    <div class="card-body">
+
+                        <span class="materia">Administration</span>
+
+                        <h5 class="mt-2">Applications of Administration</h5>
+
+                        <p class="text-secondary small">
+                            Learn about administration in different fields.
+                        </p>
+
+                        <div class="precio mb-3">$250.00</div>
+
+                        <button class="btn-detalle mb-3"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#detalleAdmin">
+                            View Details +
+                        </button>
+
+                        <div class="collapse mb-3" id="detalleAdmin">
+                            <div class="detalle-libro small">
+                                <strong>Includes:</strong>
+                                Administration in everyday life.
+                                Editorial Delta.
+                            </div>
+                        </div>
+
+                        <button class="btn btn-comprar w-100"
+                            onclick="agregarAlCarrito('Applications of Administration', 250)">
+                            Add to Cart
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOK 4 -->
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card libro-card">
+
+                    <div class="imagen-contenedor">
+                        <img src="WhatsApp Image 2026-11-20 at 8.01.18 PM (2).jpeg"
+                            alt="Energy in Everyday Life Processes">
+                    </div>
+
+                    <div class="card-body">
+
+                        <span class="materia">Science</span>
+
+                        <h5 class="mt-2">Energy in Everyday Life Processes</h5>
+
+                        <p class="text-secondary small">
+                            Study materials and practical exercises.
+                        </p>
+
+                        <div class="precio mb-3">$245.00</div>
+
+                        <button class="btn-detalle mb-3"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#detalleEnergia">
+                            View Details +
+                        </button>
+
+                        <div class="collapse mb-3" id="detalleEnergia">
+                            <div class="detalle-libro small">
+                                <strong>Includes:</strong>
+                                Practical manual and solved problems.
+                                Editorial Book Mark.
+                            </div>
+                        </div>
+
+                        <button class="btn btn-comprar w-100"
+                            onclick="agregarAlCarrito('Energy in Everyday Life Processes', 245)">
+                            Add to Cart
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOK 5 -->
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card libro-card">
+
+                    <div class="imagen-contenedor">
+                        <img src="conciencia-historica-2.jpeg"
+                            alt="Historical Awareness 2">
+                    </div>
+
+                    <div class="card-body">
+
+                        <span class="materia">History</span>
+
+                        <h5 class="mt-2">Historical Awareness 2</h5>
+
+                        <p class="text-secondary small">
+                            History of Mexico and ancient civilizations.
+                        </p>
+
+                        <div class="precio mb-3">$240.00</div>
+
+                        <button class="btn-detalle mb-3"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#detalleHistoria2">
+                            View Details +
+                        </button>
+
+                        <div class="collapse mb-3" id="detalleHistoria2">
+                            <div class="detalle-libro small">
+                                <strong>Includes:</strong>
+                                History of Mexico and ancient civilizations.
+                                Editorial Conexión.
+                            </div>
+                        </div>
+
+                        <button class="btn btn-comprar w-100"
+                            onclick="agregarAlCarrito('Historical Awareness 2', 240)">
+                            Add to Cart
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SHOPPING CART -->
+    <div id="seccionCarrito" class="container my-5" style="display:none;">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <div class="card shadow-sm p-4">
+
+                    <h3 class="fw-bold mb-4"> My Cart</h3>
+
+                    <ul id="listaCarrito" class="list-group mb-3"></ul>
+
+                    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+
+                        <h5>
+                            Total to Pay:
+                            <span id="totalPagar" class="text-success">
+                                $0.00 MXN
+                            </span>
+                        </h5>
+
+                        <button class="btn btn-outline-secondary btn-sm"
+                            onclick="mostrarSeccion('catalogo')">
+                            Continue Shopping
+                        </button>
+
+                    </div>
+
+                    <hr>
+
+                    <h4 class="fw-bold mb-3">Delivery Information</h4>
+
+                    <form id="formCheckout" onsubmit="procesarCompra(event)">
+
+                        <div class="row">
+
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">First Name</label>
+                                <input type="text" class="form-control"
+                                    id="checkoutNombre" disabled required>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" class="form-control"
+                                    id="checkoutApellidoP" disabled required>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Student ID Number</label>
+                                <input type="text" class="form-control"
+                                    id="checkoutControl" disabled required>
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Payment Method</label>
+
+                            <select class="form-select" id="metodoPago" required>
+                                <option value="">Select an option</option>
+                                <option value="Efectivo">Cash (Pay when picking up)</option>
+                                <option value="Tarjeta">Credit / Debit Card</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100 py-2">
+                            Confirm Order and Generate Appointment
+                        </button>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RECEIPT -->
+    <div id="seccionComprobante" class="container my-5" style="display:none;">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+
+                <div class="card shadow p-4 border border-success">
+
+                    <div class="text-center">
+
+                        <div class="display-4 text-success">✓</div>
+
+                        <h3 class="text-success fw-bold">
+                            Order Registered!
+                        </h3>
+
+                        <p class="text-secondary">
+                            Your purchase has been successfully registered.
+                        </p>
+
+                    </div>
+
+                    <hr>
+
+                    <h5 class="fw-bold mb-3">Purchase Summary</h5>
+
+                    <p>
+                        <strong>Student:</strong>
+                        <span id="compNombreUsuario"></span>
+                    </p>
+
+                    <p>
+                        <strong>Student ID Number:</strong>
+                        <span id="compControlUsuario"></span>
+                    </p>
+
+                    <p>
+                        <strong>Payment Method:</strong>
+                        <span id="compMetodoPago"></span>
+                    </p>
+
+                    <p>
+                        <strong>Total:</strong>
+                        <span id="compTotal" class="text-success fw-bold"></span>
+                    </p>
+
+                    <div class="alert alert-info mt-3">
+
+                        <h5 class="fw-bold">Appointment for Pickup at the Principal's Office</h5>
+
+                        <p class="mb-1">
+                            <strong>Date:</strong>
+                            Friday of the following week
+                        </p>
+
+                        <p class="mb-1">
+                            <strong>Time:</strong>
+                            10:00 AM - 1:00 PM
+                        </p>
+
+                        <p class="mb-0">
+                            <strong>Location:</strong>
+                            School Administration Office, CBTIS 272.
+                        </p>
+
+                    </div>
+
+                    <button class="btn btn-primary w-100 mt-3"
+                        onclick="location.reload()">
+                        Finish and Exit
+                    </button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h5 class="fw-bold">ÁGUILAS STORE</h5>
+        <p class="mb-1">CBTIS 272 · Fifth Semester</p>
+        <small>School Catalog 2026 · All rights reserved.</small>
     </footer>
 
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="inicio.js"></script>
 
 </body>
